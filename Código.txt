@@ -1,0 +1,464 @@
+activity_main.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+_______
+
+fragment_pet_form.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:errorEnabled="true">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtNome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nome do Pet"
+                android:inputType="textCapWords"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEspecie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:errorEnabled="true">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtEspecie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Espécie (ex: Cão, Gato)"
+                android:inputType="textAutoCorrect"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilIdade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:errorEnabled="true">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtIdade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Idade aproximada"
+                android:inputType="number"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSalvar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="Salvar Pet"
+            android:layout_marginTop="16dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressSalvar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+</ScrollView>
+
+______
+
+fragment_pet_list.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPets"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnNovoPet"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/txtEmptyState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nenhum pet cadastrado ainda."
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNovoPet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="Cadastrar Novo Pet"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+_______
+
+item_pet.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:minHeight="64dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/txtNomePet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtEspeciePet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="#666666" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+_______
+
+MainActivity.kt
+
+package com.example.petshop
+
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+}
+
+________
+
+nav_graph.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/petListFragment">
+    <fragment
+        android:id="@+id/petListFragment"
+        android:name="com.example.petshop.PetListFragment"
+        android:label="Lista de Pets"
+        tools:layout="@layout/fragment_pet_list">
+        <action
+            android:id="@+id/action_petListFragment_to_petFormFragment"
+            app:destination="@id/petFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/petFormFragment"
+        android:name="com.example.petshop.PetFormFragment"
+        android:label="Formulário do Pet"
+        tools:layout="@layout/fragment_pet_form">
+
+________
+
+PetAdapter.kt
+
+package com.example.petshop
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+class PetAdapter(
+    private val pets: List<Pet>,
+    private val onPetClick: (Pet) -> Unit,
+    private val onPetLongClick: (Pet) -> Unit
+) : RecyclerView.Adapter<PetAdapter.PetViewHolder>() {
+
+    class PetViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val txtNomePet: TextView = view.findViewById(R.id.txtNomePet)
+        val txtEspeciePet: TextView = view.findViewById(R.id.txtEspeciePet)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PetViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_pet, parent, false)
+        return PetViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: PetViewHolder, position: Int) {
+        val pet = pets[position]
+        holder.txtNomePet.text = pet.nome
+        holder.txtEspeciePet.text = pet.especie
+
+        holder.itemView.setOnClickListener { onPetClick(pet) }
+        holder.itemView.setOnLongClickListener {
+            onPetLongClick(pet)
+            true
+        }
+    }
+
+    override fun getItemCount() = pets.size
+}
+
+_______
+
+PetFormFragment.kt
+
+package com.example.petshop
+
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.widget.ProgressBar
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import java.util.UUID
+
+class PetFormFragment : Fragment(R.layout.fragment_pet_form) {
+
+    private var petEdicaoId: String? = null
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val tilNome = view.findViewById<TextInputLayout>(R.id.tilNome)
+        val edtNome = view.findViewById<TextInputEditText>(R.id.edtNome)
+        val tilEspecie = view.findViewById<TextInputLayout>(R.id.tilEspecie)
+        val edtEspecie = view.findViewById<TextInputEditText>(R.id.edtEspecie)
+        val tilIdade = view.findViewById<TextInputLayout>(R.id.tilIdade)
+        val edtIdade = view.findViewById<TextInputEditText>(R.id.edtIdade)
+        val btnSalvar = view.findViewById<MaterialButton>(R.id.btnSalvar)
+        val progressSalvar = view.findViewById<ProgressBar>(R.id.progressSalvar)
+
+        petEdicaoId = arguments?.getString("petId")
+
+        // Modo Edição (U)
+        if (petEdicaoId != null) {
+            val pet = PetStore.listaPets.find { it.id == petEdicaoId }
+            pet?.let {
+                edtNome.setText(it.nome)
+                edtEspecie.setText(it.especie)
+                edtIdade.setText(it.idade.toString())
+                btnSalvar.text = "Atualizar Dados"
+            }
+        }
+
+        btnSalvar.setOnClickListener {
+            tilNome.error = null
+            tilEspecie.error = null
+            tilIdade.error = null
+
+            val nome = edtNome.text.toString().trim()
+            val especie = edtEspecie.text.toString().trim()
+            val idadeTexto = edtIdade.text.toString().trim()
+
+            // Prevenção de Erros (Aula 13)
+            if (nome.isEmpty()) {
+                tilNome.error = "O nome do pet é obrigatório."
+                return@setOnClickListener
+            }
+            if (especie.isEmpty()) {
+                tilEspecie.error = "Informe a espécie do animal."
+                return@setOnClickListener
+            }
+            val idade = idadeTexto.toIntOrNull()
+            if (idade == null || idade < 0) {
+                tilIdade.error = "Insira uma idade válida."
+                return@setOnClickListener
+            }
+
+            // Ativa o feedback de carregamento (Aula 16)
+            btnSalvar.isEnabled = false
+            progressSalvar.visibility = View.VISIBLE
+
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (petEdicaoId != null) {
+                    // Atualiza registro existente (Update)
+                    val pet = PetStore.listaPets.find { it.id == petEdicaoId }
+                    pet?.apply {
+                        this.nome = nome
+                        this.especie = especie
+                        this.idade = idade
+                    }
+                } else {
+                    // Cria novo registro (Create)
+                    val novoPet = Pet(UUID.randomUUID().toString(), nome, especie, idade)
+                    PetStore.listaPets.add(novoPet)
+                }
+                findNavController().popBackStack()
+            }, 1200)
+        }
+    }
+}
+
+_______
+
+PetListFragment.kt
+
+package com.example.petshop
+
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.snackbar.Snackbar
+
+class PetListFragment : Fragment(R.layout.fragment_pet_list) {
+
+    private lateinit var adapter: PetAdapter
+    private lateinit var txtEmptyState: TextView
+    private lateinit var rvPets: RecyclerView
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        rvPets = view.findViewById(R.id.rvPets)
+        txtEmptyState = view.findViewById(R.id.txtEmptyState)
+        val btnNovoPet = view.findViewById<MaterialButton>(R.id.btnNovoPet)
+
+        setupAdapter()
+
+        btnNovoPet.setOnClickListener {
+            findNavController().navigate(R.id.action_petListFragment_to_petFormFragment)
+        }
+
+        atualizarInterface()
+    }
+
+    private fun setupAdapter() {
+        adapter = PetAdapter(
+            pets = PetStore.listaPets,
+            onPetClick = { pet ->
+                val bundle = Bundle().apply { putString("petId", pet.id) }
+                findNavController().navigate(R.id.action_petListFragment_to_petFormFragment, bundle)
+            },
+            onPetLongClick = { pet ->
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Remover Pet")
+                    .setMessage("Deseja realmente remover o pet ${pet.nome}? Esta ação não pode ser desfeita.")
+                    .setPositiveButton("Remover") { _, _ ->
+                        PetStore.listaPets.remove(pet)
+                        atualizarInterface()
+                        Snackbar.make(requireView(), "${pet.nome} foi removido com sucesso.", Snackbar.LENGTH_LONG).show()
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
+            }
+        )
+        rvPets.adapter = adapter
+    }
+
+    private fun atualizarInterface() {
+        adapter.notifyDataSetChanged()
+        if (PetStore.listaPets.isEmpty()) {
+            txtEmptyState.visibility = View.VISIBLE
+            rvPets.visibility = View.GONE
+        } else {
+            txtEmptyState.visibility = View.GONE
+            rvPets.visibility = View.VISIBLE
+        }
+    }
+}
+
+_______
+
+PetStore.kt
+
+package com.example.petshop
+
+
+import java.util.UUID
+
+// Modelo de dados (Aula 9 e 15)
+data class Pet(
+    val id: String,
+    var nome: String,
+    var especie: String,
+    var idade: Int
+)
+
+// Banco de dados em memória temporário
+object PetStore {
+    val listaPets = mutableListOf<Pet>()
+
+    init {
+        // Dados iniciais para o usuário não ver uma tela totalmente em branco logo de cara
+        listaPets.add(Pet(UUID.randomUUID().toString(), "Thor", "Cão", 3))
+        listaPets.add(Pet(UUID.randomUUID().toString(), "Mia", "Gato", 2))
+    }
+}

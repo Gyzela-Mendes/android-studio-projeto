@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/petListFragment">
+    <fragment
+        android:id="@+id/petListFragment"
+        android:name="com.example.petshop.PetListFragment"
+        android:label="Lista de Pets"
+        tools:layout="@layout/fragment_pet_list">
+        <action
+            android:id="@+id/action_petListFragment_to_petFormFragment"
+            app:destination="@id/petFormFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/petFormFragment"
+        android:name="com.example.petshop.PetFormFragment"
+        android:label="Formulário do Pet"
+        tools:layout="@layout/fragment_pet_form">
+
+
+        <argument
+            android:name="petId"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+</navigation>
